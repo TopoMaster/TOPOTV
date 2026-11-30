@@ -210,6 +210,9 @@ export function ChannelPage() {
             const isCopied = copiedId === stream.aceId;
             return (
               <div key={stream.aceId} onClick={() => setSelectedStream(stream)} className="slide-up"
+                role="button" tabIndex={0} aria-label={`Ver ${stream.label}`}
+                // con el mando o el teclado, OK (Enter) sobre un enlace lo reproduce directamente
+                onKeyDown={e => { if (e.key === 'Enter' && e.target === e.currentTarget) { e.preventDefault(); setSelectedStream(stream); void handlePlay(stream); } }}
                 style={{ animationDelay: `${i * 0.03}s`, display: 'flex', alignItems: 'center', gap: '10px', padding: '11px 13px', background: isSelected ? 'var(--bg-hover)' : 'var(--bg-card)', border: `1px solid ${isSelected ? 'var(--border-accent)' : 'var(--border-subtle)'}`, borderRadius: 'var(--radius-md)', cursor: 'pointer', transition: 'all 0.15s' }}
                 onMouseEnter={e => { if (!isSelected) { (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--border-mid)'; (e.currentTarget as HTMLDivElement).style.background = 'var(--bg-elevated)'; } }}
                 onMouseLeave={e => { if (!isSelected) { (e.currentTarget as HTMLDivElement).style.borderColor = 'var(--border-subtle)'; (e.currentTarget as HTMLDivElement).style.background = 'var(--bg-card)'; } }}>
